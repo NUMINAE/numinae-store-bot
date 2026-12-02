@@ -4,7 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - Unreleased
+## [Unreleased]
+
+### Changed
+
+- The default branch is now `main`.
+- The Docker image runs on Python 3.15 (`python:3.15-slim`).
+- Continuous integration also tests Python 3.15.
+
+## [0.1.0] - 2026-10-05
 
 First release: a Telegram bot storefront for digital goods, paid with Telegram Stars,
 built as a portfolio project.

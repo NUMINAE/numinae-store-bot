@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/NUMINAE/numinae-store-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/NUMINAE/numinae-store-bot/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.12 and 3.14](https://img.shields.io/badge/python-3.12_and_3.14-blue.svg)](pyproject.toml)
+[![Python 3.12, 3.14 and 3.15](https://img.shields.io/badge/python-3.12_%7C_3.14_%7C_3.15-blue.svg)](pyproject.toml)
 
 A Telegram storefront for digital goods — files, licence keys and text — paid with Telegram Stars. It is a portfolio project: "Numinae Store" and everything in its demo catalogue are fictional.
 

@@ -3,8 +3,11 @@
 [![CI](https://github.com/NUMINAE/numinae-store-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/NUMINAE/numinae-store-bot/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.12, 3.14 and 3.15](https://img.shields.io/badge/python-3.12_%7C_3.14_%7C_3.15-blue.svg)](pyproject.toml)
+[![Mini App demo](https://img.shields.io/badge/Mini_App-open_in_Telegram-B45CFF.svg)](https://t.me/NUMINAEstorebot?startapp)
 
 A Telegram storefront for digital goods — files, licence keys and text — paid with Telegram Stars. It is a portfolio project: "Numinae Store" and everything in its demo catalogue are fictional.
+
+**Try the demo:** [shop in Telegram](https://t.me/NUMINAEstorebot?startapp) · [owner's view in Telegram](https://t.me/NUMINAEstorebot?startapp=owner) · [in a browser](https://numinae.github.io/numinae-store-bot/) · bot [@NUMINAEstorebot](https://t.me/NUMINAEstorebot)
 
 ![Numinae Store: browse the catalogue, pay with Telegram Stars, get the item in the same chat](media/store-hero.png)
 
@@ -32,7 +35,7 @@ These are the bot's real messages, recorded by running its handlers in mock paym
 
 ![Checkout review, payment, delivery and My Library](media/store-checkout.png)
 
-**Mini App demo:** a storefront that opens inside Telegram. Try it in a browser at [numinae.github.io/numinae-store-bot](https://numinae.github.io/numinae-store-bot/). It runs on sample data: the checkout is marked as demo and charges no Stars.
+**Mini App demo:** a storefront that opens inside Telegram from [@NUMINAEstorebot](https://t.me/NUMINAEstorebot)'s **Open shop** button, or in a browser at [numinae.github.io/numinae-store-bot](https://numinae.github.io/numinae-store-bot/). It runs on sample data: the checkout is marked as demo and charges no Stars.
 
 ![Mini App: shop, demo Stars checkout, My Library and the owner view](media/store-miniapp.png)
 
@@ -44,7 +47,7 @@ These are the bot's real messages, recorded by running its handlers in mock paym
 
 `docs/` holds a static Telegram Mini App, served by GitHub Pages: a shop with categories and editions, a cart, a demo Stars checkout, My Library with keys and links, and an owner view with sales and orders. It follows the user's Telegram light or dark theme and uses Telegram's back button and haptics when it runs inside Telegram.
 
-It is a demo. It has no server: the products are the bot's demo catalogue, the owner's orders are sample data, and the cart, library and demo orders are kept in the browser only. Nothing is charged. Opening it with `?startapp=owner` starts on the owner view.
+It is a demo. It has no server: the products are the bot's demo catalogue, the owner's orders are sample data, and the cart, library and demo orders are kept in the browser only. Nothing is charged. In Telegram it opens from the **Open shop** menu button or a `t.me/NUMINAEstorebot?startapp` link; `startapp=owner` starts on the owner view.
 
 `scripts/check_miniapp.py` walks through it in a phone-sized browser, in dark and light, and fails on any JavaScript error. CI runs it on pushes to main and on pull requests.
 

@@ -36,3 +36,6 @@ Dockerfile
 .pre-commit-config.yaml
 # README images are not needed in the image.
 media
+# The Mini App demo is served by GitHub Pages, not the bot.
+docs
+scripts

@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A Telegram Mini App demo in `docs/` for GitHub Pages: shop, cart, demo Stars checkout, My Library and an owner view, on sample data.
+- `scripts/check_miniapp.py`, a browser walk-through of the Mini App, run in CI.
+- README screenshots of the bot and the Mini App.
+
 ### Changed
 
 - The default branch is now `main`.

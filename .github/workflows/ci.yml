@@ -74,6 +74,22 @@ jobs:
         # Exits non-zero on any known vulnerability.
         run: pip-audit --skip-editable
 
+  miniapp:
+    # The static Mini App demo in docs/, driven in a phone-sized browser.
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and Chromium
+        run: |
+          pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+      - name: Walk through the demo
+        run: python scripts/check_miniapp.py docs miniapp-shots
+
   package:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest

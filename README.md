@@ -32,9 +32,21 @@ These are the bot's real messages, recorded by running its handlers in mock paym
 
 ![Checkout review, payment, delivery and My Library](media/store-checkout.png)
 
+**Mini App demo:** a storefront that opens inside Telegram. Try it in a browser at [numinae.github.io/numinae-store-bot](https://numinae.github.io/numinae-store-bot/). It runs on sample data: the checkout is marked as demo and charges no Stars.
+
+![Mini App: shop, demo Stars checkout, My Library and the owner view](media/store-miniapp.png)
+
 **Owner tools:** notifications, the catalogue editor, orders by status and stats that keep demo sales apart from real money.
 
 ![Owner notifications, catalogue editor, orders and stats](media/store-owner.png)
+
+## Mini App demo
+
+`docs/` holds a static Telegram Mini App, served by GitHub Pages: a shop with categories and editions, a cart, a demo Stars checkout, My Library with keys and links, and an owner view with sales and orders. It follows the user's Telegram light or dark theme and uses Telegram's back button and haptics when it runs inside Telegram.
+
+It is a demo. It has no server: the products are the bot's demo catalogue, the owner's orders are sample data, and the cart, library and demo orders are kept in the browser only. Nothing is charged. Opening it with `?startapp=owner` starts on the owner view.
+
+`scripts/check_miniapp.py` walks through it in a phone-sized browser, in dark and light, and fails on any JavaScript error. CI runs it on pushes to main and on pull requests.
 
 ## Quick start
 

@@ -20,12 +20,14 @@
 <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>window.STAGE={"title": ["Numinae Store", "Mini App"], "text": "A Telegram shop for digital goods, paid in Stars. This demo runs on sample data and charges nothing.", "open": ["t.me/NUMINAEstorebot", "https://t.me/NUMINAEstorebot?startapp"], "small": "Demo by Numinae Studio · no real Stars are charged", "back": ["All Numinae work", "https://numinae.github.io/"], "base": {"font": "Inter,system-ui,sans-serif", "mono": "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace", "h1": "600 52px/1.04 'Inter Display',Inter,sans-serif", "e1": "#FF3EA5", "e2": "#7A5CFF"}, "dark": {"bg": "radial-gradient(900px 700px at 70% 40%,#2a0f3d 0%,#090611 60%)", "fg": "#F4F0FF", "mut": "#B3ABCB", "btn": "linear-gradient(100deg,#FF3EA5,#7A5CFF)", "btn-fg": "#fff", "bar": "#090611", "status": "#fff", "glow": "radial-gradient(closest-side,rgba(255,62,165,.55),rgba(122,92,255,.35) 60%,transparent)"}, "light": {"bg": "radial-gradient(900px 700px at 70% 40%,#ffffff 0%,#EDE6FF 70%)", "fg": "#170F2E", "mut": "#5F5679", "btn": "linear-gradient(100deg,#E62E91,#6A49F2)", "btn-fg": "#fff", "bar": "#F7F4FF", "status": "#170F2E", "glow": "radial-gradient(closest-side,rgba(230,46,145,.35),rgba(106,73,242,.25) 60%,transparent)", "frame": "linear-gradient(150deg,#fff,#d9cdf7 50%,#f3eeff)", "shadow": "inset 0 1px 0 #fff,0 60px 100px -40px rgba(60,30,120,.45)"}}</script>
+<script src="stage.js"></script>
 </head>
 <body>
 <div id="app" class="app"></div>
 <div id="sheet-root"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <noscript><p class="noscript">This demo needs JavaScript.</p></noscript>
-<script src="app.js"></script>
+<script>if(!window.__STAGE){var s=document.createElement("script");s.src="app.js";document.body.appendChild(s)}</script>
 </body>
 </html>

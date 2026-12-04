@@ -1,0 +1,44 @@
+/* Copied unchanged from D:\Projects\numinae-phone-frames\phone-frames.css (Numinae phone frame kit). */
+/* Numinae phone frames. Three looks, one markup:
+   <div class="nph nph-c" style="--w:300px;--bar:#1c0309">
+     <div class="nph-screen">
+       <div class="nph-status"><span>9:41</span><span class="nph-icons"><i></i><b></b></span></div>
+       <img src="screenshot.png" alt="">            (a 390 x 844 screenshot, or any content)
+     </div>
+   </div>
+   nph-c  Glass edge  : the standard for stills (hub, posts, case studies)
+   nph-b  Matte in 3D : for motion; wrap it in .nph-3d and animate --ry / --rx
+   nph-a  Titanium    : realistic device, kept for client-style shots
+   --w is the screen width; --bar is the colour behind the status bar (match the top of the screenshot).
+   The status bar sits above the screenshot, so the camera cutout never covers the content. */
+.nph{--w:300px;--bar:#000;--u:calc(var(--w)/300);position:relative;display:inline-block;z-index:0}
+.nph-screen{position:relative;width:var(--w);border-radius:calc(46*var(--u));overflow:hidden;background:var(--bar)}
+.nph-screen>img{display:block;width:100%}
+.nph-status{position:relative;height:calc(42*var(--u));background:var(--bar);color:var(--fg,#fff);display:flex;justify-content:space-between;align-items:center;padding:calc(6*var(--u)) calc(26*var(--u)) 0;font:700 calc(12.5*var(--u))/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.nph-status::before{content:"";position:absolute;top:calc(10*var(--u));left:50%;width:calc(84*var(--u));height:calc(24*var(--u));margin-left:calc(-42*var(--u));background:#000;border-radius:99px}
+.nph-status::after{content:"";position:absolute;top:calc(17*var(--u));left:calc(50% + 24*var(--u));width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a55,#05070c 70%)}
+.nph-icons{display:flex;gap:calc(5*var(--u));align-items:center}
+.nph-icons i{width:calc(16*var(--u));height:calc(11*var(--u));background:linear-gradient(90deg,currentColor 0 18%,transparent 18% 27%,currentColor 27% 45%,transparent 45% 54%,currentColor 54% 72%,transparent 72% 81%,currentColor 81%);clip-path:polygon(0 65%,18% 65%,18% 45%,45% 45%,45% 25%,72% 25%,72% 0,100% 0,100% 100%,0 100%)}
+.nph-icons b{width:calc(22*var(--u));height:calc(11*var(--u));border-radius:calc(4*var(--u));box-shadow:inset 0 0 0 calc(1.5*var(--u)) currentColor;padding:calc(2.5*var(--u));opacity:.95}
+.nph-icons b::after{content:"";display:block;height:100%;width:78%;background:currentColor;border-radius:calc(1.5*var(--u))}
+
+/* C: glass edge */
+.nph-c{padding:calc(10*var(--u));border-radius:calc(56*var(--u));background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 50%,rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 calc(50*var(--u)) calc(90*var(--u)) calc(-30*var(--u)) #000}
+.nph-c::before{content:"";position:absolute;inset:calc(-70*var(--u));z-index:-1;background:var(--glow,radial-gradient(closest-side,rgba(226,58,142,.5),rgba(47,184,216,.3) 60%,transparent));background-size:60% 70%;background-position:center;background-repeat:no-repeat;filter:blur(calc(70*var(--u))) saturate(1.6);opacity:.75}
+.nph-c::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(150deg,var(--e1,#E23A8E),rgba(255,255,255,.5) 30%,rgba(255,255,255,.08) 55%,var(--e2,#2FB8D8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.nph-c .nph-screen{box-shadow:0 0 0 1px rgba(0,0,0,.7)}
+
+/* B: matte, in 3D */
+.nph-3d{perspective:1600px;display:inline-block}
+.nph-b{padding:calc(11*var(--u));border-radius:calc(57*var(--u));background:linear-gradient(160deg,#26282c,#121315 60%);transform:rotateY(var(--ry,-22deg)) rotateX(var(--rx,8deg)) rotateZ(var(--rz,2deg));
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 0 0 1px #33363b,1px 1px 0 #2a2c30,2px 2px 0 #27292d,3px 3px 0 #24262a,4px 4px 0 #212326,5px 5px 0 #1e2023,6px 6px 0 #1b1d20,7px 7px 0 #18191c,8px 8px 0 #151618,9px 9px 0 #121315,10px 10px 0 #0f1012,50px 70px 80px -20px rgba(0,0,0,.95)}
+.nph-b .nph-screen{box-shadow:0 0 0 1px #000}
+.nph-b .nph-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 55%,rgba(255,255,255,.07) 75%,transparent 90%)}
+
+/* A: titanium */
+.nph-a{padding:calc(4*var(--u));border-radius:calc(60*var(--u));background:linear-gradient(105deg,#5d5a55 0%,#d9d5cd 9%,#8d8983 22%,#b9b5ae 48%,#77736e 70%,#e6e2da 91%,#66625d 100%);box-shadow:0 calc(60*var(--u)) calc(90*var(--u)) calc(-30*var(--u)) rgba(0,0,0,.9),0 0 0 1px #2a2826,inset 0 0 2px 1px rgba(255,255,255,.5)}
+.nph-a .nph-screen{border:calc(9*var(--u)) solid #030303;width:calc(var(--w) + 18*var(--u));border-radius:calc(56*var(--u))}
+.nph-a .nph-screen::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:calc(46*var(--u));background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 22%,transparent 36%)}
+.nph-a::before,.nph-a::after{content:"";position:absolute;width:calc(4*var(--u));border-radius:2px;background:linear-gradient(90deg,#55524e,#cfcbc3,#6c6965)}
+.nph-a::before{left:calc(-3*var(--u));top:calc(170*var(--u));height:calc(58*var(--u));box-shadow:0 calc(-52*var(--u)) 0 0 #8d8983,0 calc(70*var(--u)) 0 0 #8d8983}
+.nph-a::after{right:calc(-3*var(--u));top:calc(200*var(--u));height:calc(92*var(--u))}

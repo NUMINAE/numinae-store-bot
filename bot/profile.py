@@ -45,15 +45,18 @@ class Profile:
     short_description: str
 
 
-def describe_profile() -> Profile:
-    """The profile as data. No network, no settings."""
+def describe_profile(demo: bool = False) -> Profile:
+    """The profile as data. No network, no settings. In demo (mock payment) mode
+    the description and short description say that no real Stars are charged."""
     customer = tuple(BotCommand(name, t(f"profile.cmd.{name}")) for name in CUSTOMER_COMMAND_NAMES)
     admin = tuple(BotCommand(name, t(f"profile.cmd.{name}")) for name in ADMIN_COMMAND_NAMES)
     return Profile(
         default_commands=customer,
         owner_commands=customer + admin,
-        description=t("profile.description"),
-        short_description=t("profile.short_description"),
+        description=t("profile.description_demo" if demo else "profile.description"),
+        short_description=t(
+            "profile.short_description_demo" if demo else "profile.short_description"
+        ),
     )
 
 
@@ -95,11 +98,11 @@ async def _sync_owner_scope(bot: Bot, owner_id: int, profile: Profile) -> bool:
     return ok
 
 
-async def sync_profile(bot: Bot, owner_id: int) -> dict[str, bool]:
+async def sync_profile(bot: Bot, owner_id: int, demo: bool = False) -> dict[str, bool]:
     """Push the profile to Telegram. Returns which parts succeeded; never raises."""
     results: dict[str, bool] = {}
     try:
-        profile = describe_profile()
+        profile = describe_profile(demo)
         results["default_commands"] = await _guarded(
             "default command scope",
             lambda: bot.set_my_commands(profile.default_commands, scope=BotCommandScopeDefault()),

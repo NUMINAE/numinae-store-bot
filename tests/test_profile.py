@@ -136,6 +136,35 @@ async def test_the_descriptions_are_pushed(db):
     bot.set_my_short_description.assert_awaited_once_with(description.short_description)
 
 
+def test_demo_mode_descriptions_say_no_stars_are_charged_and_fit_the_limits():
+    demo, live = describe_profile(demo=True), describe_profile()
+    for text, limit in (
+        (demo.description, MAX_DESCRIPTION),
+        (demo.short_description, MAX_SHORT_DESCRIPTION),
+    ):
+        assert 0 < len(text) <= limit
+        assert "no real Stars are charged" in text
+    assert "demo" not in (live.description + live.short_description).lower()
+    assert demo.default_commands == live.default_commands
+
+
+async def test_demo_mode_pushes_the_demo_descriptions(db):
+    bot = fake_bot()
+    await sync_profile(bot, OWNER_ID, demo=True)
+    demo = describe_profile(demo=True)
+    bot.set_my_description.assert_awaited_once_with(demo.description)
+    bot.set_my_short_description.assert_awaited_once_with(demo.short_description)
+
+
+async def test_post_init_uses_the_demo_descriptions_in_mock_mode(db, monkeypatch):
+    sync = AsyncMock()
+    monkeypatch.setattr(main.profile, "sync_profile", sync)
+    await main._post_init(
+        SimpleNamespace(bot=fake_bot())
+    )  # the test settings use PAYMENT_MODE=mock
+    assert sync.await_args.kwargs == {"demo": True}
+
+
 async def test_a_failing_bot_never_raises_and_every_part_is_attempted(db, caplog):
     caplog.set_level(logging.WARNING)
     boom = AsyncMock(

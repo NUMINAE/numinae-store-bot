@@ -52,6 +52,8 @@ STRINGS: dict[str, str] = {
     "profile.cmd.sweep": "Run an expiry and delivery pass now",
     "profile.description": "Numinae Store sells digital assets for creators and developers: files, licence keys and guides. Browse the catalogue, pay with Telegram Stars and get your purchase delivered right here in the chat.",
     "profile.short_description": "Digital assets for creators and developers. Pay with Stars, get them instantly.",
+    "profile.description_demo": "Numinae Store is a demo shop for digital assets: prompt packs, UI kits, licence keys and guides. Browse the catalogue, try the checkout and get your item right here in the chat. Demo mode: no real Stars are charged.",
+    "profile.short_description_demo": "Demo shop for digital assets, paid with Telegram Stars. Demo mode: no real Stars are charged.",
     # -- nav ------------------------------------------------------------
     "nav.back": "{i_back} Back",
     "nav.home": "{i_home} Home",

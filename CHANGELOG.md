@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The format follows
 - A Telegram Mini App demo in `docs/` for GitHub Pages: shop, cart, demo Stars checkout, My Library and an owner view, on sample data.
 - `scripts/check_miniapp.py`, a browser walk-through of the Mini App, run in CI.
 - README screenshots of the bot and the Mini App.
+- In mock payment mode the bot's description and short description say it is a demo and that no real Stars are charged.
 
 ### Changed
 

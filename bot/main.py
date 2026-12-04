@@ -144,7 +144,10 @@ async def _post_init(application: Application) -> None:
     """Sync the bot's Telegram profile once at startup. Best-effort: nothing
     here can stop the bot from starting."""
     try:
-        await profile.sync_profile(application.bot, get_settings().owner_id)
+        settings = get_settings()
+        await profile.sync_profile(
+            application.bot, settings.owner_id, demo=settings.payment_mode == "mock"
+        )
     except Exception as exc:
         logger.warning("Profile sync failed: %s", redact(str(exc)))
 

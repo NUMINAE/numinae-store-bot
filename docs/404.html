@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · Numinae Store</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090611" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/numinae-store-bot/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;src:url(/numinae-store-bot/fonts/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/numinae-store-bot/fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter Display";src:url(/numinae-store-bot/fonts/InterDisplay-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#F7F4FF;--fg:#170F2E;--muted:#6E6589;--tagbg:#DDF6FD;--tagfg:#06708A;--btn:linear-gradient(100deg,#E62E91,#6A49F2);--btnfg:#fff;--focus:#8A4BF0}
+@media (prefers-color-scheme: dark){:root{--bg:#090611;--fg:#F4F0FF;--muted:#9C93B8;--tagbg:rgba(37,215,255,.12);--tagfg:#6FE6FF;--btn:linear-gradient(100deg,#FF3EA5,#7A5CFF);--btnfg:#fff;--focus:#B45CFF}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:400 16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);display:grid;place-items:center;padding:24px 20px;-webkit-font-smoothing:antialiased}
+main{width:min(420px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ic{width:72px;height:72px;border-radius:20px;box-shadow:0 10px 30px rgba(255,62,165,.3);}
+.tag{font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--tagbg);color:var(--tagfg)}
+h1{font:600 28px/1.15 "Inter Display",Inter,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+p{color:var(--muted);text-wrap:balance}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;background:var(--btn);color:var(--btnfg);box-shadow:0 6px 22px rgba(255,62,165,.28);margin-top:8px}
+.alt{color:var(--muted);font-size:14px;text-decoration:none}.alt b{color:var(--fg);font-weight:600}
+a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <img class="ic" src="/numinae-store-bot/icon.svg" alt="" width="72" height="72">
+  <span class="tag">Page not found</span>
+  <h1>This shelf is empty.</h1>
+  <p>There is no page at this address. The shop demo is one tap away.</p>
+  <a class="btn" href="/numinae-store-bot/">Open the shop demo</a>
+  <a class="alt" href="https://numinae.github.io/">Made by <b>Numinae Studio</b></a>
+</main>
+</body>
+</html>

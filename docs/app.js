@@ -149,13 +149,13 @@
   // ---------- screens ----------
   function shop() {
     var list = P.filter(function (p) { return S.cat < 0 || p.cat === S.cat; });
-    var chips = '<div class="chips" role="tablist">' + ['<button class="chip' + (S.cat < 0 ? " on" : "") + '" data-cat="-1">All</button>'].concat(CATS.map(function (c, i) {
-      return '<button class="chip' + (S.cat === i ? " on" : "") + '" data-cat="' + i + '">' + esc(CAT_SHORT[c]) + "</button>";
+    var chips = '<div class="chips" role="group" aria-label="Categories">' + ['<button class="chip' + (S.cat < 0 ? " on" : "") + '" aria-pressed="' + (S.cat < 0) + '" data-cat="-1">All</button>'].concat(CATS.map(function (c, i) {
+      return '<button class="chip' + (S.cat === i ? " on" : "") + '" aria-pressed="' + (S.cat === i) + '" data-cat="' + i + '">' + esc(CAT_SHORT[c]) + "</button>";
     })).join("") + "</div>";
     var feat = S.cat < 0 ? '<button class="feat" data-open="1">' + cover(P[0], true) + '<div class="ov"><small>New this week</small><b>Neon Portrait Prompt Pack</b></div></button>' : "";
     var cards = list.map(function (p) {
-      return '<div class="card"><button class="cv" data-open="' + p.id + '" aria-label="' + esc(p.name) + '">' + cover(p) + '</button><div class="in"><b>' + esc(p.name) +
-        '</b><div class="pr"><span>from ' + stars(from(p)) + '</span><button class="add" data-quick="' + p.id + '" aria-label="Add ' + esc(p.name) + ' to cart">+</button></div></div></div>';
+      return '<div class="card"><button class="cv" data-open="' + p.id + '" aria-label="' + esc(p.name) + '">' + cover(p) + '</button><div class="in"><button class="nm" data-open="' + p.id + '" tabindex="-1" aria-hidden="true"><b>' + esc(p.name) +
+        '</b></button><div class="pr"><span>from ' + stars(from(p)) + '</span><button class="add" data-quick="' + p.id + '" aria-label="Add ' + esc(p.name) + ' to cart">+</button></div></div></div>';
     }).join("");
     return { body: topbar() + chips + feat + '<div class="sec"><h2>' + (S.cat < 0 ? "All products" : esc(CATS[S.cat])) + "</h2><span>" + list.length + " product" + (list.length === 1 ? "" : "s") + '</span></div><div class="grid">' + cards + "</div>", nav: true };
   }

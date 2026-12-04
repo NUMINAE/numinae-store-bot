@@ -57,6 +57,7 @@ h1,h2,.disp{font-family:"Inter Display",Inter,sans-serif;font-weight:600}
   background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(160deg,rgba(255,62,165,.35),rgba(122,92,255,.15) 40%,transparent) border-box}
 .card .cv{display:block;aspect-ratio:1/.82}.card .cv svg{width:100%;height:100%;display:block}
 .card .in{padding:9px 11px 11px}
+.card .nm{display:block;width:100%;padding:0;text-align:left;color:inherit;background:none}
 .card b{display:block;font-weight:600;font-size:14px;line-height:1.25;min-height:35px}
 .card .pr{margin-top:6px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
 .price{font-weight:600;color:var(--fg)}.star{color:var(--star)}
@@ -148,7 +149,7 @@ h1,h2,.disp{font-family:"Inter Display",Inter,sans-serif;font-weight:600}
 .sheet .left{text-align:left}
 .spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:rot .8s linear infinite}
 
-.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;transition:.22s;white-space:nowrap;z-index:5}
+.toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;transition:.22s;white-space:nowrap;z-index:5}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}

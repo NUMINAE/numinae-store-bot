@@ -6,6 +6,8 @@
 
 A Telegram storefront for digital goods — files, licence keys and text — paid with Telegram Stars. It is a portfolio project: "Numinae Store" and everything in its demo catalogue are fictional.
 
+![Numinae Store: browse the catalogue, pay with Telegram Stars, get the item in the same chat](media/store-hero.png)
+
 ## Features
 
 - **Catalogue.** Categories contain products; each product has editions that are delivered as text, as a file, or as licence keys.
@@ -17,6 +19,22 @@ A Telegram storefront for digital goods — files, licence keys and text — pai
 - **Owner tools** (`/admin`): catalogue management, file and licence-key uploads, orders with cancel / retry delivery / resend / refund, statistics and settings. The owner is also notified of new customers and of payments that need attention.
 - **Design language.** Every screen shares one layout (header, breadcrumbs, steps, a Back/Home row) and one icon table.
 - **Operations.** A backup command, `--check-config` and `--healthcheck` flags, a Dockerfile and a Docker Compose file.
+
+## Screenshots
+
+These are the bot's real messages, recorded by running its handlers in mock payment mode with the demo catalogue, and drawn in a Telegram-style chat. No real Stars were paid.
+
+**Shopping:** categories, editions, quantity and one cart.
+
+![Categories, product editions, quantity and cart](media/store-shopping.png)
+
+**Checkout and delivery:** review, pay, delivery in the chat, and My Library.
+
+![Checkout review, payment, delivery and My Library](media/store-checkout.png)
+
+**Owner tools:** notifications, the catalogue editor, orders by status and stats that keep demo sales apart from real money.
+
+![Owner notifications, catalogue editor, orders and stats](media/store-owner.png)
 
 ## Quick start
 
@@ -313,3 +331,7 @@ Optional: `pre-commit install` runs ruff and basic file checks before each commi
 ## License
 
 [MIT](LICENSE) © 2026 NUMINAE
+
+---
+
+Built by Numinae. More work at [numinae.github.io](https://numinae.github.io) · Telegram [@NuminaeStudio](https://t.me/NuminaeStudio)

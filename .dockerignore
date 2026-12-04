@@ -34,3 +34,5 @@ docker-compose.yml
 Dockerfile
 .dockerignore
 .pre-commit-config.yaml
+# README images are not needed in the image.
+media

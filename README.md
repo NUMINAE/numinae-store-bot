@@ -324,6 +324,9 @@ bot/
   repo/            query functions
   handlers/        command and callback handlers
 tests/             the test suite
+docs/              the Mini App demo (GitHub Pages): index.html, app.js, app.css, fonts/
+scripts/           check_miniapp.py, the browser walk-through of the Mini App
+media/             README images
 Dockerfile         two-stage image, non-root user
 docker-compose.yml one hardened service and a named data volume
 data/              gitignored, created at runtime
